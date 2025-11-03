@@ -1,15 +1,11 @@
-import { StyleSheet,View ,Text} from "react-native";
+import { useContext } from "react";
+import ExpensesOutput from "../component/ExpencesOut/ExpensesOutput";
+import ExpensesContext from "../../store/context/expenses-context";
 
-function AllExpenses(){
-    return(
-        <View>
-            <Text>AllExpenses Screen</Text>
-        </View>
-    );
+
+export default function AllExpenses(){
+
+    const expensesCtx = useContext(ExpensesContext);
+
+    return <ExpensesOutput expenses={expensesCtx.expenses} expensesPeriod="Total"/>
 }
-
-export default AllExpenses;
-
-const style=StyleSheet.create({
-    
-});

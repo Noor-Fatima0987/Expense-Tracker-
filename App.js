@@ -1,73 +1,75 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Ionicons } from '@expo/vector-icons';
-import AllExpenses from './src/screens/AllExpenses';
-import RecentExpenses from './src/screens/RecentExpenses';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import ManageExpense from './src/screens/ManageExpense';
+import RecentExpenses from './src/screens/RecentExpenses';
+import AllExpenses from './src/screens/AllExpenses';
+import {Ionicons} from '@expo/vector-icons'
+import IconButton from './src/component/UI/IconButton';
+import { ExpensesContextProvider } from './store/context/expenses-context';
 
 
 
 
-const bottonTab = createBottomTabNavigator();
-const stack = createNativeStackNavigator();
+const Stack = createStackNavigator();
+const BottomTabs = createBottomTabNavigator();
 
-export default function App() {
-  // function pressed(){
-  //   return(
-  //     <stack.Navigator>
-  //       <stack.Screen name='Expenses Screen' component={ManageExpense}/>
-  //     </stack.Navigator>
-  //   )
-  // }
-  function Expenses(){
-    return(
-        <bottonTab.Navigator>
-          <bottonTab.Screen
-             name="All Expenses"
-             component={AllExpenses}
-             options={({ navigation }) => ({
-               headerRight: () => (
-                <Ionicons
-                  name="add"
-                  size={25}
-                  color="black"
-                  style={{ marginRight: 15 }}
-                  onPress={()=> navigation.navigate('Expenses Screen')}
-                 />
-                ),
-              })}
-          />
 
-          <bottonTab.Screen 
-             name="Recent Expenses"
-             component={RecentExpenses}
-         />
-        </bottonTab.Navigator>
-    )
+
+function ExpensesOverview(){
+return <BottomTabs.Navigator screenOptions={({navigation})=>({
+  headerStyle: {backgroundColor: '#056cc7ff'},
+  headerTintColor: 'white',
+  tabBarStyle: {backgroundColor:'#056cc7ff'},
+  tabBarActiveTintColor:  '#023a6aff', 
+  headerRight: ({tintColor}) => <IconButton icon='add' size={24} color={tintColor} onPress={() => {navigation.navigate('ManageExpense') }}/>
+})}>
+<BottomTabs.Screen name='RecentExpenses' component={RecentExpenses} options={{
+  title: 'Recent Expense',
+  tabBarLabel: 'Recent Expenses',
+  tabBarIcon: ({color, size}) => <Ionicons name='hourglass' size={size} color={color}/>
+}}/>
+<BottomTabs.Screen name='AllExpenses' component={AllExpenses}  options={{
+  title: 'All Expense',
+  tabBarLabel: 'All Expenses',
+  tabBarIcon: ({color, size}) => <Ionicons name='calendar' size={size} color={color}/>
+}}/>
+
+
+
+
+
+</BottomTabs.Navigator>
+
+
+
 }
 
+
+
+export default function App() {
   return (
-        <NavigationContainer>
-           <stack.Navigator>
-             <stack.Screen 
-               name='Main' 
-               component={Expenses} 
-               options={{headerShown: false }}
-              />
-             <stack.Screen name='Expenses Screen' component={ManageExpense}/>
-           </stack.Navigator>
-        </NavigationContainer>
+
+     <>
+     <StatusBar style="light" />
+     <ExpensesContextProvider>
+     <NavigationContainer>
+    <Stack.Navigator screenOptions={{
+      headerStyle: {backgroundColor: '#056cc7ff'},
+      headerTintColor: 'white',
+    }}>
+      <Stack.Screen name='ExpensesOverview' options={{headerShown:  false}} component={ExpensesOverview}/>
+    <Stack.Screen name='ManageExpense' component={ManageExpense} options={{presentation: 'modal'}}/>
+    
+
+
+
+    </Stack.Navigator>
+     </NavigationContainer>
+     </ExpensesContextProvider>
+     </>
+    
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    // backgroundColor: 'blue',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
