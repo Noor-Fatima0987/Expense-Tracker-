@@ -1,10 +1,22 @@
-import {useContext} from "react";
+import {useContext, useEffect} from "react";
 import ExpensesOutput from "../component/ExpencesOut/ExpensesOutput";
 import ExpensesContext from "../../store/context/expenses-context";
 import getDateMinusDays from "../utils/date";
+import { fetchExpenses } from "../utils/http";
 
 export default function RecentExpenses(){
  const expensesCtx = useContext(ExpensesContext);
+
+
+ useEffect(()=>{
+    async function getExpenses() {
+        const expenses = await fetchExpenses();
+        expensesCtx.setExpenses(expenses);
+    }
+
+    getExpenses();
+   
+ },[]);
 
 const recentExpenses = expensesCtx.expenses.filter((expense) => {
     const today = new Date(); 
@@ -13,4 +25,4 @@ const recentExpenses = expensesCtx.expenses.filter((expense) => {
 })
 
     return <ExpensesOutput expenses={recentExpenses} expensesPeriod="Last 7 Days" fallbackText="No expenses registered for the last 7 days."/>
-}
+} 

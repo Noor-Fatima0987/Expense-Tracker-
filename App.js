@@ -35,40 +35,26 @@ return <BottomTabs.Navigator screenOptions={({navigation})=>({
   tabBarLabel: 'All Expenses',
   tabBarIcon: ({color, size}) => <Ionicons name='calendar' size={size} color={color}/>
 }}/>
-
-
-
-
-
 </BottomTabs.Navigator>
-
-
 
 }
 
-
-
 export default function App() {
   return (
-
-     <>
-     <StatusBar style="light" />
-     <ExpensesContextProvider>
-     <NavigationContainer>
-    <Stack.Navigator screenOptions={{
-      headerStyle: {backgroundColor: '#056cc7ff'},
-      headerTintColor: 'white',
-    }}>
-      <Stack.Screen name='ExpensesOverview' options={{headerShown:  false}} component={ExpensesOverview}/>
-    <Stack.Screen name='ManageExpense' component={ManageExpense} options={{presentation: 'modal'}}/>
-    
-
-
-
-    </Stack.Navigator>
-     </NavigationContainer>
+   <>
+    <StatusBar style="light" />
+      <ExpensesContextProvider>
+        <NavigationContainer>
+          <Stack.Navigator screenOptions={{
+            headerStyle: {backgroundColor: '#056cc7ff'},
+            headerTintColor: 'white',
+            }}>
+          <Stack.Screen name='ExpensesOverview' options={{headerShown:  false}} component={ExpensesOverview}/>
+          <Stack.Screen name='ManageExpense' component={ManageExpense} options={{presentation: 'modal'}}/>
+          </Stack.Navigator>
+       </NavigationContainer>
      </ExpensesContextProvider>
-     </>
+  </>
     
   );
 }
