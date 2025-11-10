@@ -1,6 +1,5 @@
 import { View, Text, StyleSheet, Alert } from "react-native";
 import Input from "./Input";
-// import { playCircle r} from "ionicons/icons";    
 import { useState } from "react";
 import Button from "../UI/Button";
 import { getFormattedDate } from "../../utils/date";
@@ -21,7 +20,7 @@ function inputChangeHandler(inputIdentifier, enteredValue){
             [inputIdentifier]: enteredValue,
         }
     })
-    console.log(inputValues);
+    // console.log(inputValues);
 }   
 function submitHandler(){
     const parsedDate = new Date(inputValues.date);
